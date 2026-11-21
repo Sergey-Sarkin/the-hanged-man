@@ -4,10 +4,13 @@ from utils import Utils
 
 def main():
     """Main function"""
+
+    menu_list = ["Играть", "Выйти"]
     
     Utils.clear_cmd()
     while True:
-        match Menu.menu_loop():
+        menu = Menu.create(menu_list)
+        match menu.menu_loop():
             case 0:
                 game = Game.create()
                 game.game()

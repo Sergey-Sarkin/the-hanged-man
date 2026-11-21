@@ -1,8 +1,20 @@
+from readchar import readkey as read
+
 class UI:
-    @staticmethod
-    def display_menu(menu_list: list[str], current_index: int) -> None:
+    def __init__(self, menu_list: list[str]) -> None:
+        self._menu_list = menu_list
+
+    @classmethod
+    def create(cls, menu_list: list[str]) -> UI:
+        return cls(menu_list)
+
+    def display_menu(self, current_index: int) -> None:
         """Display menu"""
 
-        for index, point in enumerate(menu_list):
+        for index, point in enumerate(self._menu_list):
             message = f"{point} <" if index == current_index else point
             print(message)
+
+    @staticmethod
+    def get_pressed_key() -> str:
+        return read()
