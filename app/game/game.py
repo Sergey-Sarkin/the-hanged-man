@@ -1,40 +1,38 @@
 from utils import Utils
+from .game_state import GameState
 from .storage import Storage
-from .logic import Logic
 from .ui import UI
 
 class Game:
-    @staticmethod
-    def _loop(states: dict[str, str | int | bool | list[str]]) -> None:
+    def __init__(self) -> None:
+        self._word_data = Storage.load_word()
+        self._game_state = GameState.create(self._word_data["word"], self._word_data["description"])
+        self._ui = UI.create(self._game_state)
+
+    @classmethod
+    def create(cls) -> Game:
+        return cls()
+
+    def _loop(self) -> None:
         """Game loop"""
 
-        while not states["is_over"]:
-            UI.display(states)
+        while not self._game_state.is_over:
+            self._ui.display()
             letter = UI.read_letter()
-                
-            Utils.clear_cmd()
-            Logic.update_states(states, letter)
 
-    @classmethod
-    def _game_loop(cls, states: dict[str, str | int | bool | list[str]]) -> None:
+            Utils.clear_cmd()
+            self._game_state.update_states(letter)
+
+    def _game_loop(self) -> None:
         """Game game loop"""
 
-        cls._loop(states) 
-        UI.check_win(states)
+        self._loop()
+        self._ui.check_win()
         Utils.clear_cmd()
 
-    @classmethod
-    def game(cls) -> None:
-        """Game game"""
-            
+    def game(self) -> None:
+        """Game"""
+
         Utils.clear_cmd()
-        
-        word_dict = Storage.load_word()
-            
-        word = word_dict["word"]
-        description = word_dict["description"]
-        
-        logic = Logic(word, description)
-        states = logic.create_base_states()
-        
-        cls._game_loop(states)
+
+        self._game_loop()

@@ -9,7 +9,8 @@ def main():
     while True:
         match Menu.menu_loop():
             case 0:
-                Game.game()
+                game = Game.create()
+                game.game()
             case 1:
                 return
 
