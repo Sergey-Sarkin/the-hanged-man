@@ -11,14 +11,20 @@ class UI:
 
     @classmethod
     def create(cls, game_state: GameState) -> UI:
+        """Create a UI instance for the given game state."""
+
         return cls(game_state)
 
     def display(self) -> None:
+        """Display the current game state."""
+
         print(f"Подсказка: {self._game_state.description}")
         print(f"Слово: {' '.join(self._game_state.display_word)}")
         print(f"Попытки: {self._game_state.attempts}")
 
     def check_win(self) -> None:
+        """Display the game result and wait for confirmation."""
+
         if self._game_state.is_win:
             print("Победа!")
         else:
@@ -28,7 +34,7 @@ class UI:
 
     @classmethod
     def read_letter(cls) -> str:
-        """Read letter"""
+        """Read and return a valid Russian letter."""
 
         print("Введите букву: ", end="", flush=True)
 

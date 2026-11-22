@@ -12,7 +12,7 @@ class Storage:
 
     @staticmethod
     def _get_path_dir() -> Path:
-        """Get base directory path."""
+        """Return the base directory for application resources."""
 
         if getattr(sys, "frozen", False):
             return Path(sys._MEIPASS)
@@ -20,7 +20,7 @@ class Storage:
 
     @classmethod
     def load_word(cls) -> dict[str, str]:
-        """Load word and description."""
+        """Return a random word and its description, using a fallback if needed."""
 
         if cls._words is None:
             path_dir = cls._get_path_dir()

@@ -12,10 +12,12 @@ class MenuState:
 
     @classmethod
     def create(cls, menu_list: list["str"]) -> MenuState:
+        """Create a menu state for the given menu items."""
+
         return cls(menu_list)
 
     def get_point(self, pressed_key: str) -> None:
-        """Return poin menu"""
+        """Update the menu state based on the pressed key."""
 
         if pressed_key == self._ENTER:
             self.is_enter = True

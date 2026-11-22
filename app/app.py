@@ -6,6 +6,8 @@ class App:
     _MENU_LIST = ["Играть", "Выйти"]
 
     def _loop(self) -> bool:
+        """One iteration of the application loop."""
+
         self.menu = Menu.create(self._MENU_LIST)
         
         match self.menu.menu_loop():
@@ -19,6 +21,8 @@ class App:
                 return False
 
     def run(self) -> None:
+        """Run the application."""
+
         Utils.clear_cmd()
 
         while self._loop(): pass

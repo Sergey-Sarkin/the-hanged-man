@@ -11,10 +11,12 @@ class Game:
 
     @classmethod
     def create(cls) -> Game:
+        """Create a new game instance."""
+
         return cls()
 
     def _loop(self) -> None:
-        """Game loop"""
+        """Process player guesses until the game ends."""
 
         while not self._game_state.is_over:
             self._ui.display()
@@ -24,14 +26,14 @@ class Game:
             self._game_state.update_states(letter)
 
     def _game_loop(self) -> None:
-        """Game game loop"""
+        """Run the game loop and display the final result."""
 
         self._loop()
         self._ui.check_win()
         Utils.clear_cmd()
 
     def game(self) -> None:
-        """Game"""
+        """Start a game session."""
 
         Utils.clear_cmd()
 

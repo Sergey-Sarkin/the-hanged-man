@@ -11,12 +11,12 @@ class GameState:
 
     @classmethod
     def create(cls, word: str, description: str) -> GameState:
-        """Initial base game states"""
+        """Create a game state with the given word and description."""
 
         return cls(word, description)
 
     def _update_display_word(self, letter: str) -> None:
-        """Update display_word"""
+        """Reveal all occurrences of the guessed letter."""
 
         self._is_mistake = True
 
@@ -26,7 +26,7 @@ class GameState:
                 self._is_mistake = False
 
     def _update_attempts(self) -> None:
-        """Update attempts"""
+        """Decrease remaining attempts if the guess was incorrect."""
 
         self.attempts -= 1 if self._is_mistake else 0
         self._is_mistake = False
@@ -39,13 +39,13 @@ class GameState:
             self.is_win = True
 
     def _update_over(self) -> None:
-        """Update is_over"""
+        """Mark the game as won if all letters are revealed."""
 
         if self.attempts <= 0:
             self.is_over = True
 
     def update_states(self, letter: str) -> None:
-        """Update game states"""
+        """End the game when no attempts remain."""
 
         if self.is_over:
             return

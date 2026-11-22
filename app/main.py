@@ -1,7 +1,7 @@
 from app import App
 
 def main():
-    """Main function"""
+    """Application entry point."""
 
     app = App()
     app.run()

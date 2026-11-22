@@ -9,10 +9,12 @@ class Menu:
 
     @classmethod
     def create(cls, menu_list: list[str]) -> Menu:
+        """Create a menu with the given items."""
+
         return cls(menu_list)
 
     def menu_loop(self) -> int:
-        """Menu loop"""
+        """Run the menu until an item is selected and return its index."""
         
         while not self._menu_state.is_enter:
             self._ui.display_menu(self._menu_state.point)
