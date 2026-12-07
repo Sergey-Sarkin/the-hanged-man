@@ -6,16 +6,16 @@ from .ui import UI
 class Game:
     _LEVEL_HARD = "Hard"
 
-    def __init__(self) -> None:
-        self._word_data = Storage("Hard").load_word()
+    def __init__(self, complexity_level: str = "Normal") -> None:
+        self._word_data = Storage(complexity_level).load_word()
         self._game_state = GameState.create(self._word_data["word"], self._word_data["description"])
         self._ui = UI.create(self._game_state)
 
     @classmethod
-    def create(cls) -> Game:
+    def create(cls, complexity_level: str = "Normal") -> Game:
         """Create a new game instance."""
 
-        return cls()
+        return cls(complexity_level)
 
     def _loop(self) -> None:
         """Process player guesses until the game ends."""
