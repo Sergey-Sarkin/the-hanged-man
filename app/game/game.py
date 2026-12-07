@@ -4,8 +4,10 @@ from .storage import Storage
 from .ui import UI
 
 class Game:
+    _LEVEL_HARD = "Hard"
+
     def __init__(self) -> None:
-        self._word_data = Storage.load_word()
+        self._word_data = Storage("Hard").load_word()
         self._game_state = GameState.create(self._word_data["word"], self._word_data["description"])
         self._ui = UI.create(self._game_state)
 
