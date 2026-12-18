@@ -1,16 +1,16 @@
-from readchar import readkey
+from readchar import readkey, key
 
 from .game_state import GameState
 
-class UI:
+class GameUI:
     _RUSSIAN_ALPHABET = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+    _ESC = key.ESC
 
     def __init__(self, game_state: GameState) -> None:
         self._game_state = game_state
-        self._letter = None
 
     @classmethod
-    def create(cls, game_state: GameState) -> UI:
+    def create(cls, game_state: GameState) -> GameUI:
         """Create a UI instance for the given game state."""
 
         return cls(game_state)
@@ -33,13 +33,16 @@ class UI:
         input("Нажмите Enter, чтобы продолжить!")
 
     @classmethod
-    def read_letter(cls) -> str:
+    def read_letter(cls) -> str | bool:
         """Read and return a valid Russian letter."""
 
         print("Введите букву: ", end="", flush=True)
 
         while True:
             letter = readkey().lower().strip()
+
+            if letter == cls._ESC:
+                break
 
             if len(letter) == 1 and letter in cls._RUSSIAN_ALPHABET:
                 break 

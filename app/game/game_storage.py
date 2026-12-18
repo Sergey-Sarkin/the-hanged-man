@@ -3,12 +3,20 @@ from pathlib import Path
 from random import choice
 import sys
 
-class Storage:
+class GameStorage:
     _words: list[dict[str, str]] | None = None
     _DEFAULT_WORD: dict[str, str] = {
         'word': 'кит', 
         'description': 'Самое крупное в мире морское млекопитающее, дышащее воздухом.'
     }
+
+    @classmethod
+    def create(
+        cls
+    ) -> GameStorage:
+        """"""
+
+        return cls()
 
     @staticmethod
     def _get_path_dir() -> Path:
