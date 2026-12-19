@@ -2,6 +2,7 @@ from readchar import key
 
 from utils import Utils
 from .game_state import GameState
+from .game_statistics import GameStatistics
 from .game_storage import GameStorage
 from .game_ui import GameUI
 
@@ -11,10 +12,17 @@ class Game:
     def __init__(self) -> None:
         """Initialize the game controller."""
 
+        self._game_storage = GameStorage.create()
+
+        self._game_statistics = GameStatistics.create(
+            **self._game_storage.load_statistics()
+        )
+
         self._game_state = None
         self._ui = None
 
         self._is_esc = False
+        self._is_round_win = None
 
     @classmethod
     def create(cls) -> "Game":
@@ -31,21 +39,23 @@ class Game:
     ) -> None:
         """Init a new game round with a random word."""
 
-        word_data = GameStorage.load_word()
+        word_data = self._game_storage.load_word()
         
         self._game_state = GameState.create(
             word_data["word"], 
             word_data["description"]
         )
 
-        self._ui = GameUI.create(self._game_state)
+        self._ui = GameUI.create(self._game_state, self._game_statistics)
 
     def _loop(self) -> None:
         """Process player guesses until the game ends."""
 
         while not self._game_state.is_over:
-            self._ui.display()
+            self._ui.display(self._is_round_win)
             letter = GameUI.read_letter()
+
+            self._is_round_win = None
 
             Utils.clear_cmd()
 
@@ -64,7 +74,18 @@ class Game:
         if self._is_esc:
             return
 
-        self._ui.check_win()
+        self._game_statistics.update(
+            self._game_state.is_win
+        )
+
+        self._is_round_win = self._game_state.is_win
+
+        self._game_storage.save_statistics(
+            self._game_statistics.count_win,
+            self._game_statistics.count_defeat,
+            self._game_statistics.series
+        )
+
         Utils.clear_cmd()
 
     def game(self) -> None:

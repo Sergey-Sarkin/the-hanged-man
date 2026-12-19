@@ -1,19 +1,27 @@
-from json import JSONDecodeError, load
+from json import JSONDecodeError, load, dump
 from pathlib import Path
 from random import choice
 import sys
 
 class GameStorage:
+    _STATISTICS = "statistics.json"
+
     _words: list[dict[str, str]] | None = None
     _DEFAULT_WORD: dict[str, str] = {
         'word': 'кит', 
         'description': 'Самое крупное в мире морское млекопитающее, дышащее воздухом.'
     }
 
+    _DEFAULT_STATISTICS = {
+        "count_win": 0,
+        "count_defeat": 0,
+        "series": 0
+    }
+
     @classmethod
     def create(
         cls
-    ) -> GameStorage:
+    ) -> "GameStorage":
         """"""
 
         return cls()
@@ -26,21 +34,71 @@ class GameStorage:
             return Path(sys._MEIPASS)
         return Path(__file__).resolve().parent.parent.parent
 
-    @classmethod
-    def load_word(cls) -> dict[str, str]:
-        """Return a random word and its description, using a fallback if needed."""
+    @staticmethod
+    def _get_save_dir() -> Path:
+        """Return the directory for persistent game saves."""
 
-        if cls._words is None:
-            path_dir = cls._get_path_dir()
+        if getattr(sys, "frozen", False):
+            base_dir = Path(sys.executable).resolve().parent
+        else:
+            base_dir = Path(__file__).resolve().parent.parent.parent
+
+        return base_dir / "data" / "save"
+
+    def load_word(
+        self
+    ) -> dict[str, str]:
+        """"""
+
+        if self._words is None:
+            path_dir = self._get_path_dir()
             path_file = path_dir / "data" / "words.json"
 
             try:
                 with path_file.open("r", encoding="utf-8") as file:
-                    cls._words = load(file)
+                    self._words = load(file)
             except (FileNotFoundError, JSONDecodeError):
-                cls._words = []
+                self._words = []
 
-        if not cls._words:
-            return cls._DEFAULT_WORD.copy()
+        if not self._words:
+            return self._DEFAULT_WORD.copy()
 
-        return choice(cls._words).copy()
+        return choice(self._words).copy()
+
+    def save_statistics(
+        self,
+        count_win: int,
+        count_defeat: int,
+        series: int
+    ) -> None:
+        """"""
+
+        path = self._get_save_dir() / self._STATISTICS
+
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+        data = {
+            "count_win": count_win,
+            "count_defeat": count_defeat,
+            "series": series
+        }
+
+        with path.open("w", encoding="utf-8") as file:
+            dump(data, file, indent=4, ensure_ascii=False)
+
+    def load_statistics(
+        self
+    ) -> dict[str, int]:
+        """"""
+
+        path = self._get_save_dir() / self._STATISTICS
+
+        try:
+            with path.open("r", encoding="utf-8") as file:
+                data = load(file)
+
+            return dict(data)
+
+        except (FileNotFoundError, JSONDecodeError):
+
+            return self._DEFAULT_STATISTICS
